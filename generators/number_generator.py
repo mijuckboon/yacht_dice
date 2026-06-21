@@ -1,5 +1,4 @@
 class NumberGenerator:
 
     def generate(self) -> int:
-        pass
-
+        raise NotImplementedError("Subclasses must implement generate()")

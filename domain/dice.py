@@ -1,9 +1,27 @@
 from domain.die import Die
-from generators.number_generator import NumberGenerator
 
 
 class Dice:
     NUMBER_OF_DICE = 5
 
-    def __init__(self, generator: NumberGenerator):
-        self.dice = [Die(generator.generate()) for _ in range(Dice.NUMBER_OF_DICE)]
+    def __init__(self, dice: list[Die]):
+        self.dice = dice
+        self._validate()
+
+    def roll(self):
+        for die in self.dice:
+            if not die.is_keeping:
+                die.roll()
+
+    def _validate(self):
+        dice = self.dice
+        if len(dice) != Dice.NUMBER_OF_DICE:
+            raise ValueError(
+                f"Dice must contain {Dice.NUMBER_OF_DICE} dice"
+            )
+
+        for die in dice:
+            if not isinstance(die, Die):
+                raise TypeError(
+                    f"Every element must be a Die instance"
+                )

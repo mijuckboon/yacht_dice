@@ -1,15 +1,22 @@
+from generators.number_generator import NumberGenerator
+
+
 class Die:
     MIN_PIPS = 1
     MAX_PIPS = 6
 
-    def __init__(self, pips: int, is_keeping: bool=False):
+    def __init__(self, generator: NumberGenerator, pips: int=1, is_keeping: bool=False):
         self._validate(pips)
 
+        self.generator = generator
         self.pips = pips
         self.is_keeping = is_keeping
 
     def roll(self):
-        pass
+        generator = self.generator
+        new_pips = generator.generate()
+        self._validate(new_pips)
+        self.pips = new_pips
 
     def keep(self):
         self.is_keeping = True

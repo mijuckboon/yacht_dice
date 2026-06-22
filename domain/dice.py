@@ -5,7 +5,7 @@ class Dice:
     NUMBER_OF_DICE = 5
 
     def __init__(self, dice: list[Die]):
-        self.dice = dice
+        self.dice = dice.copy()
         self._validate()
 
     def roll(self):
@@ -23,5 +23,5 @@ class Dice:
         for die in dice:
             if not isinstance(die, Die):
                 raise TypeError(
-                    f"Every element must be a Die instance"
+                    "Every element must be a Die instance"
                 )

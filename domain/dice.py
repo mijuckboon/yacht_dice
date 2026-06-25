@@ -13,6 +13,9 @@ class Dice:
             if not die.is_keeping:
                 die.roll()
 
+    def all_pips(self) -> list[int]:
+        return [die.pips for die in self.dice]
+
     def _validate(self):
         dice = self.dice
         if len(dice) != Dice.NUMBER_OF_DICE:

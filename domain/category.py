@@ -14,3 +14,8 @@ class Category(Enum):
     SMALL_STRAIGHT = "small_straight"
     LARGE_STRAIGHT = "large_straight"
     YACHT = "yacht"
+
+ABOVE_CATEGORIES = [
+    Category.ACES, Category.DEUCES, Category.THREES,
+    Category.FOURS, Category.FIVES, Category.SIXES
+]
